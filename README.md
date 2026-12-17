@@ -1,4 +1,101 @@
-# AI-Medical-Assistant
-Nexus Health AI is a specialized clinical and administrative normalization engine designed to solve Revenue Cycle Management (RCM) inefficiencies. It acts as an intelligent layer between unstructured hospital data and structured payer requirements, ensuring that clinical documentation aligns perfectly with financial claims.
+# Nexus Health AI — Clinical & Administrative Data Normalization
 
-🏥 Nexus Health AI: Clinical & Administrative Normalization EngineNexus Health AI is an intelligent orchestration layer designed to bridge the gap between unstructured clinical documentation and structured healthcare administration (RCM). It solves the "Normalization Problem" in healthcare by transforming messy, handwritten, or digital medical records into interoperable FHIR R4 resources and audit-ready insurance claims.🚀 Key FeaturesMultimodal Data Ingestion:Unified pipeline for digital PDFs, Word documents, and scanned images.Advanced image preprocessing (grayscale, contrast enhancement, and noise reduction) to handle low-quality medical scans.AI-Powered OCR & Extraction:Utilizes NVIDIA NeMo Retriever-OCR v1 for high-precision text extraction from complex medical layouts.Leverages DeepSeek-R1-8B and GPT-OSS-120b models to parse clinical entities, medications, and financial line items.Administrative Data Normalization:Automatically maps unstructured "clinical narratives" to standardized medical codes (ICD-10 for diagnoses and CPT for procedures).Extracts critical metadata required for payers, including Provider NPIs and Tax IDs.Interoperable FHIR R4 Mapping:Converts parsed data into official FHIR resources: Patient, Condition, Claim, and ExplanationOfBenefit (EOB).Ensures cross-platform compatibility for EHR write-backs and TPA integrations.Revenue Reconciliation Logic (RCM):Revenue Leakage Detection: Identifies clinical procedures documented in notes but missing from the final bill.Medical Necessity Scrubbing: Validates that every billed line item is supported by a documented diagnosis.Intelligent Claim Scrubbing:Predicts the probability of insurance denial using an AI-driven risk scoring engine.Generates an administrative audit log to track normalization changes (e.g., mapping "headache" to ICD-10 G44.1).🛠️ Technical StackFrontend: Streamlit (Production-grade Dashboard)AI Infrastructure: NVIDIA NIM (NeMo Retriever, Llama-Vision, GPT-OSS-120b)Data Standards: HL7 FHIR R4, ICD-10, CPTOCR Engine: NeMo Retriever OCR v1Language: Python 3.10+Libraries: OpenAI SDK, Pandas, Plotly (Analytics), FPDF (Structured Reporting)📂 Repository Structure (For GitHub)FileResponsibilityapp.pyMain Stakeholder UI; contains the Denial Risk Dashboard and Audit Logs.parser.pyUniversal file handler (PDF/DOCX/IMG) and base64 encoder.ocr.pyInterface for NVIDIA NeMo Retriever-OCR v1 with image preprocessing.extractor.pyLLM logic to parse unstructured text into normalized administrative JSON.fhir_mapper.pyMaps JSON entities to structured FHIR R4 transaction bundles.reconciliation.pyLogic layer for finding variances between clinical evidence and bills.scrubber.pyAI engine that predicts insurance denials and checks medical necessity.llm_engine.pyStreams clinical reasoning and powers the RCM Policy Assistant.
+Nexus Health AI is an exploratory software project focused on transforming information from clinical documents into structured data for healthcare administration and revenue-cycle workflows.
+
+The repository contains a Streamlit interface and Python modules for document extraction, entity normalization, FHIR-oriented mapping, claim validation, reconciliation, and LLM-assisted text analysis.
+
+> **Important safety notice:** This is an experimental software project, not a medical device or clinical decision-support system. It must not be used to diagnose, recommend treatment, determine medical necessity, submit insurance claims, or make decisions about patient care without qualified human review and appropriate regulatory, privacy, and security validation. Do not upload real patient data to an unapproved environment.
+
+## Project capabilities
+
+The current codebase includes modules and workflows for:
+
+- Extracting text from document inputs.
+- Extracting structured administrative and clinical entities from text.
+- Mapping normalized data into FHIR R4-style resources.
+- Identifying ICD-related coding information.
+- Validating claim-related fields.
+- Comparing extracted billing information and generating administrative summaries.
+- Presenting metrics, reports, and workflow outputs through Streamlit.
+
+The accuracy of OCR, entity extraction, code mapping, and LLM output has not been clinically or operationally validated. Generated values require review by qualified professionals.
+
+## Architecture at a glance
+
+```text
+Documents
+   |
+   v
+Text / OCR extraction
+   |
+   v
+Entity extraction and normalization
+   |
+   +----> Claim validation
+   |
+   +----> FHIR-oriented mapping
+   |
+   +----> Revenue reconciliation
+   |
+   v
+Human review and administrative reporting
+```
+
+## Technology
+
+- **Python** — application and processing logic
+- **Streamlit** — user interface
+- **Pandas** — tabular data processing
+- **Plotly** — charts and dashboard visualizations
+- **FPDF** — PDF report generation
+- **OpenAI-compatible SDK** — LLM integration in extraction and mapping modules
+- **HL7 FHIR R4** — target interoperability resource format
+
+## Repository modules
+
+| File / module | Responsibility |
+| --- | --- |
+| `app.py` | Streamlit dashboard and workflow interface |
+| `parser.py` | Document text extraction |
+| `extractor.py` | Structured entity extraction |
+| `entity_extraction.py` | Entity-related helper logic |
+| `fhir_mapper.py` | FHIR-oriented resource mapping |
+| `claim_validator.py` | Claim-field validation |
+| `icd_mapper.py` | ICD-related mapping helpers |
+| `reconciliation.py` | Revenue reconciliation logic |
+| `llm_engine.py` | LLM-assisted analysis and chat |
+
+## Configuration and local setup
+
+The repository currently does not include a complete dependency lockfile or a documented, verified end-to-end setup. Before running it:
+
+1. Use an isolated Python virtual environment.
+2. Install the dependencies imported by the project modules (including Streamlit, Pandas, Plotly, FPDF, and the OpenAI SDK).
+3. Inspect the LLM integration modules and configure credentials through environment variables or a local, untracked secrets file.
+4. Replace any placeholder provider configuration with a supported endpoint and model.
+5. Run the app from the repository root so its module imports and relative paths resolve.
+
+Do not commit API keys, patient records, uploaded documents, generated reports containing personal data, or local secrets.
+
+## Security and privacy work required
+
+Before any real-world or multi-user deployment, this project needs a formal threat model, secure secret management, access controls, encryption and retention policies, audit logging, input validation, dependency review, and privacy/security testing. Any handling of protected health information requires appropriate legal, contractual, and regulatory safeguards.
+
+## Roadmap
+
+- Centralize provider configuration and remove hard-coded credential placeholders.
+- Add a dependency manifest and reproducible environment setup.
+- Add schema validation and deterministic checks around LLM output.
+- Add tests for extraction, mapping, and reconciliation.
+- Add explicit provenance and confidence indicators.
+- Add human-review checkpoints and audit trails.
+- Validate FHIR resources against official profiles and terminology services.
+- Complete a privacy and security review before deployment.
+
+## Contributing
+
+Contributions should include a clear problem statement, reproducible steps, tests where practical, and notes about any impact on data privacy or clinical safety.
+
+## License
+
+No license is currently declared. All rights remain with the repository owner unless a license is added.
